@@ -111,3 +111,9 @@ Manual deployment put mechs in spots they could only leave with jump jets, and t
 - `Mods\CustomUnits\mod.json`: `DeployManual` set to false (units start at the contract's own spawn points).
 - `Mods\CustomUnits\drop_layouts\default_simgame_layout.json` and `default_skirmish_layout.json`: `DropLances` cut to `default_default_lance1`.
 Backup: `C:\BattleTech\backups\2026-12-29-CustomUnits-deploy\`.
+
+## 2026-12-29: CustomUnits removed (IrianTech TKT-163)
+`Mods\CustomUnits` and `Mods\ModTek\Injectors\CustomUnitsInjector.dll` were moved to `C:\BattleTech\backups\2026-12-29-remove-CustomUnits\`,
+so the CustomUnits edits above (spawn protection, TKT-162) no longer apply. On another machine: remove both, then deploy this fork's
+`CustomAmmoCategories.dll` and `AttackImprovementMod.dll` (the stock AttackImprovementMod needs CustomUnits.dll) and the SalvageOperations fork.
+`CustomUnitsReplacement.cs` explains what was carried over.

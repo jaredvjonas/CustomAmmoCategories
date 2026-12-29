@@ -8,8 +8,8 @@ using UnityEngine;
 using static System.Reflection.BindingFlags;
 
 namespace Sheepy.BattleTechMod.AttackImprovementMod {
+  using CustAmmoCategories;
   using CustomAmmoCategoriesPatches;
-  using CustomUnits;
   using static Mod;
 
   public class ModifierList : BattleModModule {
@@ -58,6 +58,11 @@ namespace Sheepy.BattleTechMod.AttackImprovementMod {
     public static Weapon AttackWeapon { get; private set; }
     public static Vector3 AttackPos { get; private set; }
     public static Vector3 TargetPos { get; private set; }
+
+    // Was CustomUnits' extension method; the base game's version is enough without CustomUnits (IrianTech TKT-163)
+    private static float GetSelfTerrainModifier(bool isMelee) {
+      return Attacker.UnaffectedDesignMasks() ? 0f : Hit.GetSelfTerrainModifier(AttackPos, isMelee);
+    }
 
     private static void SaveStates(AbstractActor attacker, ICombatant target, Weapon weapon) {
       Attacker = attacker;
@@ -121,10 +126,10 @@ namespace Sheepy.BattleTechMod.AttackImprovementMod {
           return () => new AttackModifier("__/AIM.STOOD_UP/__", Hit.GetStoodUpModifier(Attacker));
 
         case "selfterrain":
-          return () => new AttackModifier("__/AIM.TERRAIN/__", Attacker.GetSelfTerrainModifier(AttackPos, false));
+          return () => new AttackModifier("__/AIM.TERRAIN/__", GetSelfTerrainModifier(false));
 
         case "selfterrainmelee":
-          return () => new AttackModifier("__/AIM.TERRAIN/__", Attacker.GetSelfTerrainModifier(AttackPos, true));
+          return () => new AttackModifier("__/AIM.TERRAIN/__", GetSelfTerrainModifier(true));
 
         case "sensorimpaired":
           return () => new AttackModifier("__/AIM.SENSOR_IMPAIRED/__", Math.Max(0f, Hit.GetAttackerAccuracyModifier(Attacker)));

@@ -254,6 +254,9 @@
     <Compile Include="CustomMechHelper.cs" />
     <Compile Include="CustomReticle.cs" />
     <Compile Include="CustomSVGAsset.cs" />
+    <Compile Include="CustomUnitsReplacement.cs" />
+    <Compile Include="WeaponModelPicker.cs" />
+    <EmbeddedResource Include="WeaponModelMap.json" LogicalName="WeaponModelMap.json" />
     <Compile Include="DamageCalculatorHelper.cs" />
     <Compile Include="DebugSpawnHelper.cs" />
     <Compile Include="DecrementAmmo.cs" />
