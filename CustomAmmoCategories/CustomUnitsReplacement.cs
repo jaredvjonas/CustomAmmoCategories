@@ -220,6 +220,18 @@ namespace CustAmmoCategoriesPatches {
     }
   }
 
+  // The base game sets Pathing.PathingCaps only in ResetPathGrid. When the map changes near a unit that has not pathed yet, it is
+  // still null and the recalculation throws ("RecomputePathing failed" in the log).
+  [HarmonyPatch(typeof(Pathing))]
+  [HarmonyPatch("ResetPathGridIfTouching")]
+  [HarmonyPatch(MethodType.Normal)]
+  [HarmonyPatch(new Type[] { typeof(List<Rect>), typeof(Vector3), typeof(float), typeof(AbstractActor) })]
+  public static class Pathing_ResetPathGridIfTouching_Caps {
+    public static void Prefix(Pathing __instance, AbstractActor actor) {
+      if (__instance.PathingCaps == null && actor != null) { __instance.PathingCaps = actor.PathingCaps; }
+    }
+  }
+
   // Same as the base game's method, but an assembly whose types can't all be read is skipped instead of throwing
   [HarmonyPatch(typeof(global::Utilities))]
   [HarmonyPatch("BuildExtensionMethodCacheForType")]

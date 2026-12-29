@@ -116,4 +116,4 @@ Backup: `C:\BattleTech\backups\2026-12-29-CustomUnits-deploy\`.
 `Mods\CustomUnits` and `Mods\ModTek\Injectors\CustomUnitsInjector.dll` were moved to `C:\BattleTech\backups\2026-12-29-remove-CustomUnits\`,
 so the CustomUnits edits above (spawn protection, TKT-162) no longer apply. On another machine: remove both, then deploy this fork's
 `CustomAmmoCategories.dll` and `AttackImprovementMod.dll` (the stock AttackImprovementMod needs CustomUnits.dll) and the SalvageOperations fork.
-`CustomUnitsReplacement.cs` explains what was carried over.
+`CustomUnitsReplacement.cs` explains what was carried over. Added later the same day: the pathing fix for "RecomputePathing failed".
