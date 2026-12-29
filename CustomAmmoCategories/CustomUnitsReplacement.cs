@@ -232,6 +232,20 @@ namespace CustAmmoCategoriesPatches {
     }
   }
 
+  // Goes with the patch above: such a recalculation also queues the unit's paths, but only ResetPathGrid sets their OwningActor.
+  // removeDeadPaths then throws every frame, no path is ever built and the enemy turn never ends. The unit queues its paths
+  // again, with an owner, when it is activated.
+  [HarmonyPatch(typeof(PathingManager))]
+  [HarmonyPatch("removeDeadPaths")]
+  [HarmonyPatch(MethodType.Normal)]
+  [HarmonyPatch(new Type[] { })]
+  public static class PathingManager_removeDeadPaths_NoOwner {
+    public static void Prefix(PathingManager __instance) {
+      __instance.BlockingPaths.RemoveAll(path => path?.OwningActor == null);
+      __instance.PathsToBuild.RemoveAll(path => path?.OwningActor == null);
+    }
+  }
+
   // Same as the base game's method, but an assembly whose types can't all be read is skipped instead of throwing
   [HarmonyPatch(typeof(global::Utilities))]
   [HarmonyPatch("BuildExtensionMethodCacheForType")]
