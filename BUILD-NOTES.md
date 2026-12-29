@@ -105,3 +105,9 @@ fills them from any `Localization.json` it finds under `Mods\`, but the old depl
 `Localization\` folder. Fix: copied `AdditionalFiles\CAC\Localization\` (AIM + CAC, with DE/RU subfolders) to
 `Mods\CustomAmmoCategories\Localization\`. Keep the DE subfolder: `CAC.Damaged` and `CAC.Destroyed` (jam results) are defined only there,
 with their English text. This is part of a CAC deploy, alongside the companion DLLs.
+
+## 2026-12-29: CustomUnits manual deployment and extra lances turned off (IrianTech TKT-162)
+Manual deployment put mechs in spots they could only leave with jump jets, and the multi-lance setup does not work in this mod.
+- `Mods\CustomUnits\mod.json`: `DeployManual` set to false (units start at the contract's own spawn points).
+- `Mods\CustomUnits\drop_layouts\default_simgame_layout.json` and `default_skirmish_layout.json`: `DropLances` cut to `default_default_lance1`.
+Backup: `C:\BattleTech\backups\2026-12-29-CustomUnits-deploy\`.
