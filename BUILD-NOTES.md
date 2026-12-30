@@ -117,3 +117,7 @@ Backup: `C:\BattleTech\backups\2026-12-29-CustomUnits-deploy\`.
 so the CustomUnits edits above (spawn protection, TKT-162) no longer apply. On another machine: remove both, then deploy this fork's
 `CustomAmmoCategories.dll` and `AttackImprovementMod.dll` (the stock AttackImprovementMod needs CustomUnits.dll) and the SalvageOperations fork.
 `CustomUnitsReplacement.cs` explains what was carried over. Added later the same day: the pathing fix for "RecomputePathing failed", in two parts: `Pathing_ResetPathGridIfTouching_Caps` needs `PathingManager_removeDeadPaths_NoOwner`, or the enemy turn can freeze (commit `2d30ab5` has only the first part).
+
+## 2026-12-29: auras that reveal stealthed units (IrianTech TKT-172)
+`StealthRevealAura.cs`: the targeting preview now honours an `EnemiesWithinRange` aura that lowers `GhostEffectStacks` (IrianTech's Nyx ECM).
+Deploy `CustomAmmoCategories.dll` together with IrianTech's Nyx change. To go back, build commit `c04ccef`. A Release build installs the DLL into `Mods\CustomAmmoCategories` by itself: back up the old one BEFORE building.

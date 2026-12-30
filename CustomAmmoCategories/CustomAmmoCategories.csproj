@@ -255,6 +255,7 @@
     <Compile Include="CustomReticle.cs" />
     <Compile Include="CustomSVGAsset.cs" />
     <Compile Include="CustomUnitsReplacement.cs" />
+    <Compile Include="StealthRevealAura.cs" />
     <Compile Include="WeaponModelPicker.cs" />
     <EmbeddedResource Include="WeaponModelMap.json" LogicalName="WeaponModelMap.json" />
     <Compile Include="DamageCalculatorHelper.cs" />
