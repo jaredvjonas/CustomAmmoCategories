@@ -121,3 +121,8 @@ so the CustomUnits edits above (spawn protection, TKT-162) no longer apply. On a
 ## 2026-12-29: auras that reveal stealthed units (IrianTech TKT-172)
 `StealthRevealAura.cs`: the targeting preview now honours an `EnemiesWithinRange` aura that lowers `GhostEffectStacks` (IrianTech's Nyx ECM).
 Deploy `CustomAmmoCategories.dll` together with IrianTech's Nyx change. To go back, build commit `c04ccef`. A Release build installs the DLL into `Mods\CustomAmmoCategories` by itself: back up the old one BEFORE building.
+
+
+## 2026-12-30: unit fixes moved to IrTechCore (IrianTech TKT-175)
+`CustomUnitsReplacement.cs`, `WeaponModelPicker.cs` (+ map) and `StealthRevealAura.cs` now live in the separate mod IrTechCore. Deploy this DLL and `Mods\IrTechCore` together:
+without Core, weapons without a model can hang an attack.
