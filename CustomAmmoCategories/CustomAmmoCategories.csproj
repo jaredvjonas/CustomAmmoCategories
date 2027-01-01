@@ -95,10 +95,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>$(BattleTechGameDir)\BattleTech_Data\Managed\InControl.dll</HintPath>
     </Reference>
-    <Reference Include="IRBTModUtils">
-      <HintPath Condition="Exists('$(RepoLibs)\\IRBTModUtils.dll')">$(RepoLibs)\IRBTModUtils.dll</HintPath>
-      <HintPath Condition="!Exists('$(RepoLibs)\\IRBTModUtils.dll')">$(BattleTechGameDir)\Mods\Core\IRBTModUtils\IRBTModUtils.dll</HintPath>
-    </Reference>
     
     <Reference Include="Mono.Data.Sqlite, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -243,6 +239,7 @@
     <Compile Include="CombatStatistic.cs" />
     <Compile Include="CustomPilotGenerator.cs" />
     <Compile Include="GenericPopupFix.cs" />
+    <Compile Include="IRBTModUtilsPort.cs" />
     <Compile Include="ImpactPostion.cs" />
     <Compile Include="JumpCostDynamic.cs" />
     <Compile Include="LocalSettings.cs" />

@@ -156,3 +156,10 @@ Fix, in `Mods\CustomAmmoCategories\`:
 The settings also name `DesignMaskFallout`, `DesignMaskNukeEMP` and `DesignMaskFlare`, which neither the base game nor this fork provides.
 
 Status: files checked, not yet tested in-game. Backup: `C:\BattleTech\backups\2026-12-31-CustomAmmoCategories`.
+
+## 2027-01-01: IRBTModUtils removed (IrianTech TKT-183)
+`Mods\IRBTModUtils` is gone, so the loading hang of 2026-12-31 can't happen any more. `IRBTModUtilsPort.cs` has the classes CAC and AttackImprovementMod used
+(`StackDataHelper`, `ICustomMech`, `ICustomMechDebug`; MIT, `LICENSE-IRBTModUtils.txt`). IrTechCore 0.18.0 uses the same copy and has the movement patch.
+Deploy `CustomAmmoCategories.dll`, `AttackImprovementMod.dll` and `Mods\IrTechCore` together. Build without the automatic copy into `Mods`:
+`dotnet msbuild AttackImprovementMod\AttackImprovementMod.csproj -restore -p:Configuration=Release -p:BattleTechGameDir=... -p:RepoLibs=...\libs -p:PostBuildEvent=` (also builds CAC).
+Backup: `C:\BattleTech\backups\2027-01-01-IRBTModUtils-removed\`.
