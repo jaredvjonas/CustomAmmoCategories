@@ -136,3 +136,21 @@ Fix: in `Mods\IRBTModUtils\mod.json` set `"AsyncLogging": false` (the DLL then s
 Checked on the next launch: all mods loaded, and `irbt_async.log` says "Synchronous Logging Enabled". Backup: `C:\BattleTech\backups\2026-12-31-IRBT-hang-fix\`.
 
 CAC still needs IRBTModUtils (`StackDataHelper`, `ICustomMech`, `ICustomMechDebug`), so it can't simply be removed.
+
+## 2026-12-31: CAC content files and manifest were missing after the fresh install
+
+The CAC folder installed on the new PC had the old 0.1.49 `mod.json` and no `designmask\` or `abilities\` folders, so the terrain masks named in
+`CustomAmmoCategoriesSettings.json` (burning/burned forest, burning terrain, smoke) and the attack ground ability had no definitions.
+
+Fix, in `Mods\CustomAmmoCategories\`:
+
+- Copied from `AdditionalFiles\CAC\`: `designmask\` (7 files), `abilities\AbilityDefCAC_AttackGround.json`, and
+  `icons\weapon_btn.svg`, `weapon_up.svg`, `weapon_down.svg` (listed in the settings' `uiIcons`).
+- `mod.json`: added Manifest entries `DesignMaskDef` -> `designmask` and `AbilityDef` -> `abilities`; version set to 0.1.133.
+- **Do not copy the fork's `AdditionalFiles\CAC\mod.json` over the installed one.** It lacks the `ApplicationConstants` and `Sprite` entries, and its
+  `DependsOn` leaves out CustomPrewarm and IRBTModUtils.
+- The settings JSON files were left as installed; they differ from the fork's.
+
+The settings also name `DesignMaskFallout`, `DesignMaskNukeEMP` and `DesignMaskFlare`, which neither the base game nor this fork provides.
+
+Status: files checked, not yet tested in-game. Backup: `C:\BattleTech\backups\2026-12-31-CustomAmmoCategories`.
