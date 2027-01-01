@@ -76,6 +76,8 @@ Current state:
   runtime ("No IRTweaks found, usual shop button"), so it is not a hard dependency. Re-apply this after any CustomShops reinstall.
 - **Gotcha:** ModTek 4.5.1 ignores `"Enabled"` in mod.json once the mod folder has a `modstate.json`. Always disable a mod through
   `<mod>\modstate.json`.
+- **Changed 2027-01-01:** CBTBehaviors was removed too. IrTechCore 0.17.0 has its rules and the CBTBE melee rules, and reads the
+  CBTBE_* melee stats (IrianTech TKT-182). As of 2026-10-10:
 - CBTBehaviors (v0.2.0, the small 2019 mod) is deliberately kept: the user likes its fire-after-sprinting rule. With CBTBE gone, its
   `AlwaysInterleaved` turn mode is in effect again (turn-based from the start of every mission).
 Original manifests and modstate files: `C:\BattleTech\backups\removed-mods-2026-10-10\`. The earlier IRTweaks headshot setting backup is in
