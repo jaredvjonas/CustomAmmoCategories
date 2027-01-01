@@ -126,3 +126,13 @@ Deploy `CustomAmmoCategories.dll` together with IrianTech's Nyx change. To go ba
 ## 2026-12-30: unit fixes moved to IrTechCore (IrianTech TKT-175)
 `CustomUnitsReplacement.cs`, `WeaponModelPicker.cs` (+ map) and `StealthRevealAura.cs` now live in the separate mod IrTechCore. Deploy this DLL and `Mods\IrTechCore` together:
 without Core, weapons without a model can hang an attack.
+
+## 2026-12-31: IRBTModUtils 2.0.4 hangs the game while loading
+The game freezes during mod loading, with no exception. `Mods\.modtek\ModTek.log` ends at "Invoking 'IRBTModUtils.Mod.Init"; `Mods\IRBTModUtils\irbt_async.log`
+shows "Running Worker", "Stopping Worker" at the same moment, then "[BIST] FAIL WRITE - TIMEOUT".
+Cause: a race in `AsyncLogWorker`. `StartThread` starts the log thread before it sets `_bRunning = true`; if the thread checks the flag first, it quits. The startup
+self-test then waits forever for a log line, and `Init` waits for the self-test. It depends on timing, so another PC may never show it.
+Fix: in `Mods\IRBTModUtils\mod.json` set `"AsyncLogging": false` (the DLL then skips the thread and the self-test). Re-apply after any IRBTModUtils reinstall.
+Checked on the next launch: all mods loaded, and `irbt_async.log` says "Synchronous Logging Enabled". Backup: `C:\BattleTech\backups\2026-12-31-IRBT-hang-fix\`.
+
+CAC still needs IRBTModUtils (`StackDataHelper`, `ICustomMech`, `ICustomMechDebug`), so it can't simply be removed.
